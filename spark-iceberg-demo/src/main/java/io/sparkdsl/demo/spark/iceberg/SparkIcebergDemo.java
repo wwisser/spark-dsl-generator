@@ -34,6 +34,9 @@ public class SparkIcebergDemo {
         .config("spark.sql.catalog.my_catalog", "org.apache.iceberg.spark.SparkCatalog")
         .config("spark.sql.catalog.my_catalog.type", "hadoop")
         .config("spark.sql.catalog.my_catalog.warehouse", "file:///tmp/iceberg_warehouse")
+        // the default proxy class lives in hive-exec, which is not on the classpath
+        .config("spark.hadoop.hive.metastore.expression.proxy",
+            "org.apache.hadoop.hive.metastore.DefaultPartitionExpressionProxy")
         .master("local[*]")
         .getOrCreate();
 
